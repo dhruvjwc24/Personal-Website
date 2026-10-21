@@ -1,114 +1,94 @@
-import React, { useEffect, useState, useRef } from "react";
-import { motion } from "framer-motion";
-import useDarkMode from "../../hooks/useDarkMode";
+import React, { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+
+const ease = [0.22, 1, 0.36, 1];
+
+// Each word slides up from behind a mask, letter by letter.
+const MaskedWord = ({ word, delay, className }) => (
+  <span className={`inline-flex overflow-hidden pb-[0.08em] ${className ?? ""}`}>
+    {word.split("").map((letter, i) => (
+      <motion.span
+        key={i}
+        className="inline-block"
+        initial={{ y: "110%" }}
+        animate={{ y: "0%" }}
+        transition={{ duration: 1.3, ease, delay: delay + i * 0.045 }}
+      >
+        {letter}
+      </motion.span>
+    ))}
+  </span>
+);
+
+const FadeIn = ({ delay, className, children }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 16 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 1.2, ease, delay }}
+    className={className}
+  >
+    {children}
+  </motion.div>
+);
 
 const HeroSection = () => {
-  const [animationComplete, setAnimationComplete] = useState(false);
-  const vantaRef = useRef(null);
-  const vantaEffect = useRef(null);
-
-  const [isDarkMode, toggleDarkMode] = useDarkMode();
-
-  const reinitializeVanta = async (isDarkMode) => {
-    const loadScript = (src) => {
-      return new Promise((resolve, reject) => {
-        const script = document.createElement("script");
-        script.src = src;
-        script.async = true;
-        script.onload = resolve;
-        script.onerror = reject;
-        document.body.appendChild(script);
-      });
-    };
-
-    try {
-      if (!window.THREE) {
-        await loadScript("https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js");
-      }
-      if (!window.VANTA) {
-        await loadScript("https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.21/vanta.fog.min.js");
-      }
-
-      const vantaSettings = {
-        el: vantaRef.current,
-        mouseControls: true,
-        touchControls: true,
-        gyroControls: false,
-        minHeight: 200.0,
-        minWidth: 200.0,
-        highlightColor: isDarkMode ? 0x363F4D : 0xd3d3d3,
-        midtoneColor: isDarkMode ? 0x222831 : 0xa9a9a9,
-        lowlightColor: isDarkMode ? 0x1A1F26 : 0x808080,
-        baseColor: isDarkMode ? 0x1A1F26 : 0xc0c0c0,
-        blurFactor: 1.30,
-        speed: 2.00,
-        zoom: 1.30,
-      };
-
-      if (vantaEffect.current) {
-        vantaEffect.current.destroy();
-      }
-
-      if (vantaRef.current) {
-        vantaEffect.current = window.VANTA.FOG(vantaSettings);
-      }
-    } catch (error) {
-      console.error("Error loading scripts:", error);
-    }
-  };
-
-  useEffect(() => {
-    reinitializeVanta(isDarkMode);
-
-    return () => {
-      if (vantaEffect.current) {
-        vantaEffect.current.destroy();
-        vantaEffect.current = null;
-      }
-      const threeScript = document.querySelector('script[src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"]');
-      const vantaScript = document.querySelector('script[src="https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.21/vanta.fog.min.js"]');
-      if (threeScript) document.body.removeChild(threeScript);
-      if (vantaScript) document.body.removeChild(vantaScript);
-    };
-  }, [isDarkMode]);
-
-  useEffect(() => {
-    const scrollPosition = JSON.parse(window.localStorage.getItem("scrollPosition"));
-    if (scrollPosition !== null) {
-      window.scrollTo({
-        top: scrollPosition,
-        left: 0,
-        behavior: "auto" // Use "auto" instead of "smooth" for instant scroll
-      });
-    }
-  }, []);
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const nameY = useTransform(scrollYProgress, [0, 1], ["0%", "35%"]);
+  const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   return (
-    <section id="home" className="relative" ref={vantaRef}>
-      <div className="container relative">
-        <div className="flex items-center flex-col">
-          <div className="flex flex-col items-center justify-center min-h-[100vh] md:min-h-[110vh]">
-            <motion.h1
-              className="hero__heading"
-              onAnimationComplete={() => setAnimationComplete(true)}
-            >
-              {['D', 'H', 'R', 'U', 'V'].map((letter, index) => (
-                <motion.span
-                  key={index}
-                  viewport={{ once: true }}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ type: "spring", stiffness: 100, duration: 0.5, delay: index * 0.2 }}
-                >
-                  {letter}
-                </motion.span>
-              ))}
-            </motion.h1>
-          </div>
-        </div>
+    <section id="home" ref={ref} className="relative flex min-h-[100svh] flex-col overflow-hidden">
+      <div className="aurora" aria-hidden="true">
+        <span />
+        <span />
+        <span />
       </div>
-      {/* Gradient fade overlay for smooth transition */}
-      <div className="absolute bottom-0 left-0 right-0 h-64 pointer-events-none bg-gradient-to-b from-transparent via-white/50 to-white dark:via-primary/50 dark:to-primary"></div>
+      {/* Soft vignette so the aurora melts into the page */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{ background: "radial-gradient(120% 80% at 50% 0%, transparent 40%, rgb(var(--paper)) 100%)" }}
+      />
+
+      <motion.div style={{ opacity: fade }} className="container relative flex flex-1 flex-col justify-end pb-10 pt-32 md:pb-14">
+        <FadeIn delay={0.2} className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <span className="eyebrow flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-gilt" />
+            Software Engineer
+          </span>
+          <span className="eyebrow">Ann Arbor, MI</span>
+          <span className="eyebrow">CS · University of Michigan</span>
+        </FadeIn>
+
+        <motion.h1
+          style={{ y: nameY }}
+          className="font-display text-[clamp(4.5rem,21vw,16rem)] leading-[0.86] tracking-[-0.035em]"
+        >
+          <MaskedWord word="Dhruv" delay={0.35} />
+          <br />
+          <MaskedWord word="Chandna" delay={0.6} className="italic text-gilt" />
+        </motion.h1>
+
+        <div className="hairline mt-12 grid gap-8 border-t pt-8 md:mt-16 md:grid-cols-12 md:items-end">
+          <FadeIn delay={1.1} className="md:col-span-6">
+            <p className="max-w-xl text-lg font-light leading-relaxed text-dim md:text-xl">
+              I build fault-tolerant distributed systems, agentic developer tooling, and applied machine learning.
+            </p>
+          </FadeIn>
+          <FadeIn delay={1.25} className="md:col-span-3">
+            <p className="eyebrow mb-2">Currently</p>
+            <p className="text-[15px] leading-relaxed">
+              Contributing to Aider
+              <br />
+              Building Furnishion
+            </p>
+          </FadeIn>
+          <FadeIn delay={1.4} className="flex gap-3 md:col-span-3 md:justify-end">
+            <a href="#experience" className="btn-pill btn-pill--solid">View work</a>
+            <a href="#contact" className="btn-pill">Contact</a>
+          </FadeIn>
+        </div>
+      </motion.div>
     </section>
   );
 };

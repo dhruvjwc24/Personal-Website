@@ -1,97 +1,100 @@
 import React from "react";
-import { BriefcaseIcon, CalendarIcon } from "@heroicons/react/solid";
-import { motion } from "framer-motion";
+import CardRail from "../Global/CardRail";
 
 const cardData = [
   {
-    company: "Effluent, The Wastewater Intelligence Company",
-    period: "Jun. 2026 – Jul. 2026",
-    role: "Product & Go-to-Market Lead",
+    company: "Aider",
+    context: "Open source · 49.5K GitHub stars",
+    period: "Oct 2026",
+    role: "Open-Source Contributor, Agentic Engineering",
+    location: "Ann Arbor, MI",
+    status: "PR under review",
+    tags: ["Python", "LLM Agents", "Context Engineering"],
     duties: [
-      "Co-developed eSMR automation that maps laboratory results from LIMS into CIWQS-ready reports, reducing an error-prone process from up to 40 hours per month to approximately 10 minutes (~99.6% reduction).",
-      "Fine-tuned a Multivariate Time-Series Graph Neural Network (MTGNN) on BSM2-generated wastewater data to detect anomalies across multivariate SCADA and plant-historian streams.",
-      "Led Bay Area go-to-market efforts by organizing 17 wastewater-facility tours and translating operator feedback into product requirements, pilots, and customer opportunities.",
-    ]
+      "Augmented a legacy AI coding-agent harness in Python with request-scoped project skills, emulating the Agent Skills architecture of frontier harnesses (Claude Code, Codex) so LLM agents load only relevant context per request.",
+      "Engineered a skill-selection lifecycle across code, ask, and architect agent modes, preserving context through retries and multi-agent handoffs while tracking token usage and handling LLM provider failures.",
+      "Authored 36 unit test methods covering skill discovery, prompt injection, retry logic, token accounting, and agent handoffs; validated the integration with 80 tests and 62 subtests passing in 7.93s.",
+    ],
   },
   {
-    company: "Aspiring Scientists Summer Internship Program (George Mason University)",
-    period: "Jun. 2024 – Aug. 2024",
+    company: "Effluent",
+    context: "The Wastewater Intelligence Company",
+    period: "Jun – Jul 2026",
+    role: "Software Engineer & Go-To-Market Lead",
+    location: "San Francisco, CA",
+    tags: ["Automation", "Claude", "MTGNN", "Time Series"],
+    duties: [
+      "Built an automated LIMS-to-CIWQS compliance-reporting workflow that cut up to 40 hours of monthly manual work to about 10 minutes, owning the full lifecycle from 17 facility tours and user sessions through design and delivery.",
+      "Built an AI-assisted knowledge system integrating Claude, Obsidian, and GitHub with product, engineering, and go-to-market teams, giving technical and nontechnical users a shared source of truth.",
+      "Trained and evaluated an MTGNN graph neural network on multivariate industrial time-series data, converting plant historian data into anomaly-detection signals for operator review.",
+    ],
+  },
+  {
+    company: "George Mason University",
+    context: "Aspiring Scientists Summer Internship Program",
+    period: "Jun – Aug 2024",
     role: "Data Analyst",
+    tags: ["BigQuery", "SQL", "GCP"],
     duties: [
       "Built a BigQuery (GCP) SQL analytics pipeline on GH Archive to extract GitHub interaction telemetry for 660 blockchain OSS organizations (2013–2024), producing a longitudinal dataset for ecosystem-scale evaluation.",
-      "Defined and computed a normalized success KPI (Activity Valuation) by filtering bot activity and calculating avg((sum (non-bot interactions) / (years active))); segmented results by Project Type, Funding Model, and Governance Mode to identify the most consistently high-performing organizational profiles.",
-    ]
+      "Defined a normalized success KPI (Activity Valuation) by filtering bot activity and averaging non-bot interactions per active year; segmented results by project type, funding model, and governance mode to identify the most consistently high-performing organizational profiles.",
+    ],
   },
   {
-    company: "Emerging Diagnostic and Investigative Technologies (Dartmouth Hitchcock Medical Center)",
-    period: "Jun. 2023 – Aug. 2023",
+    company: "Dartmouth Hitchcock Medical Center",
+    context: "Emerging Diagnostic and Investigative Technologies",
+    period: "Jun – Aug 2023",
     role: "Machine Learning Engineer",
+    location: "Hanover, NH",
+    tags: ["PyTorch", "CNN–GNN", "BERT", "Retrieval"],
     duties: [
-      "Trained a self-supervised whole-slide-image encoder in PyTorch and Lightly using SimCLR on 780K+ unlabeled tissue patches across 78 tar shards, applying dual-view augmentation and NT-Xent loss.",
-      "Built a multimodal case-retrieval system combining CNN–GNN slide embeddings with a fine-tuned BERT report encoder and kNN cosine search, returning clinically similar cases validated by expert pathologists."
-    ]
-  }
+      "Built a cluster-backed data ingestion pipeline that batched 780K+ tissue patches across 78 tar shards into a PyTorch training workflow, enabling efficient model training on a large unlabeled dataset.",
+      "Developed a multimodal case-retrieval system combining CNN-GNN image embeddings, BERT report encodings, and nearest-neighbor search, letting pathologists query comparable cases validated by domain experts.",
+    ],
+  },
 ];
 
-const TwoColumnCard = () => {
- return (
-  <>
-  <motion.div
-   initial="offscreen"
-   whileInView="onscreen"
-   viewport={{ once: true }}
-   className="grid grid-cols-1 gap-10 items-center md:grid-cols-2"
-  >
-   {cardData.map((card, index) => (
-    <motion.div
-     key={index}
-     variants={{
-      offscreen: { y: index % 2 === 0 ? 150 : 300 },
-      onscreen: {
-       y: 0,
-       transition: { type: "spring", bounce: 0.4, duration: index % 2 === 0 ? 1 : 1.5 },
-      },
-     }}
-     whileHover={{ scale: 1.02 }}
-     className="cursor-pointer bg-gray-100 px-6 py-16 rounded-3xl filter shadow-md relative md:px-10 dark:bg-primary-500 h-full"
-    >
-     <h6 className="text-3xl text-primary mb-4 dark:text-white font-display">
-      <a href={card.link ? card.link : "#"} target="_blank" className="hover:underline">
-       {card.company}
-      </a>
-      <span className="mt-4 text-sm flex items-center justify-start uppercase text-neutral-600 dark:text-neutral-300 font-default">
-       <CalendarIcon className="h-4 mr-2 text-neutral-600 dark:text-neutral-300" />
-       {card.period}
-      </span>
-      <span className="mt-2 text-sm flex items-center justify-start uppercase text-neutral-600 dark:text-neutral-300 font-default">
-       <BriefcaseIcon className="h-4 mr-2 text-neutral-600 dark:text-neutral-300" />
-       {card.role}
-      </span>
-     </h6>
-     {/* <div className="relative mb-4">
-      <div className="absolute inset-0 flex items-center" aria-hidden="true">
-       <div className="w-full border-t border-gray-300" />
-      </div>
-      <div className="relative flex justify-center">
-       <span className="uppercase px-2 bg-gray-100 text-sm text-gray-500 dark:bg-primary-500">
-        duties & responsibilities
-       </span>
-      </div>
-     </div> */}
-     <ul className="mt-2 text-sm text-neutral-600 dark:text-neutral-300 list-disc list-outside pl-6 space-y-1">
-      {card.duties.map((duty, idx) => (
-       <li key={idx}>{duty}</li>
+const ExperienceCard = ({ card, index }) => (
+  <article className="lux-card w-full p-7 md:p-10">
+    <div className="relative flex items-start justify-between gap-4">
+      <span className="font-mono text-xs tracking-widest text-gilt">{String(index + 1).padStart(2, "0")}</span>
+      <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-dim">{card.period}</span>
+    </div>
+
+    <div className="relative mt-8">
+      <h3 className="font-display text-4xl leading-[1.02] tracking-[-0.01em] md:text-5xl">{card.company}</h3>
+      <p className="mt-2 text-sm text-dim">{card.context}</p>
+    </div>
+
+    <div className="hairline relative mt-7 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t pt-5">
+      <p className="text-[15px] font-medium">{card.role}</p>
+      {card.location && <p className="text-sm text-dim">{card.location}</p>}
+    </div>
+
+    <ul className="relative mt-6 space-y-3.5 text-[15px] font-light leading-relaxed text-dim">
+      {card.duties.map((duty, i) => (
+        <li key={i} className="flex gap-4">
+          <span className="mt-[0.7em] h-px w-3 flex-none bg-current opacity-50" />
+          <span>{duty}</span>
+        </li>
       ))}
-     </ul>
-    </motion.div>
-   ))}
+    </ul>
 
-  </motion.div>
-  <p className="text-center text-neutral-600 dark:text-neutral-300 text-md mt-8 w-full">
-    For details on my experiences, please contact me for my official resume.
-  </p>
-  </>
- );
-};
+    <div className="relative mt-auto flex flex-wrap gap-2 pt-7">
+      {card.status && <span className="chip chip--gilt">{card.status}</span>}
+      {card.tags.map((tag) => (
+        <span key={tag} className="chip">{tag}</span>
+      ))}
+    </div>
+  </article>
+);
 
-export default TwoColumnCard;
+const Experiences = () => (
+  <CardRail
+    label="experience"
+    items={cardData}
+    renderCard={(card, i) => <ExperienceCard card={card} index={i} />}
+  />
+);
+
+export default Experiences;

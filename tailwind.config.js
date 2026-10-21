@@ -5,19 +5,19 @@ module.exports = {
   theme: {
   	fontFamily: {
   		default: [
+  			'Geist',
   			'Inter',
   			'sans-serif'
   		],
   		display: [
+  			'Instrument Serif',
   			'Playfair Display',
-  			'sans-serif'
-  		],
-  		garamond: [
-  			'Cormorant Garamond',
   			'serif'
   		],
-  		serif: [
-  			'Times New Roman'
+  		mono: [
+  			'Geist Mono',
+  			'ui-monospace',
+  			'monospace'
   		],
   		playground: [
   			'PP Playground',
@@ -26,6 +26,10 @@ module.exports = {
   	},
   	extend: {
   		colors: {
+  			ink: 'rgb(var(--ink))',
+  			paper: 'rgb(var(--paper))',
+  			dim: 'rgb(var(--dim))',
+  			gilt: 'rgb(var(--gilt))',
   			primary: {
           DEFAULT: "#222831",
           50: "#E7EAEE",
@@ -96,6 +100,9 @@ module.exports = {
   				'1'
   			]
   		},
+  		transitionTimingFunction: {
+  			silk: 'cubic-bezier(0.22, 1, 0.36, 1)'
+  		},
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
@@ -105,10 +112,10 @@ module.exports = {
   	container: {
   		center: true,
   		padding: {
-  			DEFAULT: '1rem'
+  			DEFAULT: 'var(--gutter)'
   		},
   		screens: {
-  			'2xl': '1440px'
+  			'2xl': '1320px'
   		}
   	}
   },

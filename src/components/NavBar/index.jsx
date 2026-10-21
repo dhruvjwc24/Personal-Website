@@ -1,259 +1,154 @@
-import React, { useState, useEffect } from "react";
-import images from "../../constants/image";
-import { Fragment } from "react";
-import { Popover, Transition, Dialog } from "@headlessui/react";
-import { XIcon, MenuAlt1Icon } from "@heroicons/react/outline";
-import { MoonIcon, SunIcon } from "@heroicons/react/solid";
-import { Form } from "../ContactModal/Form";
+import React, { useState, useEffect, Fragment } from "react";
+import { Popover, Transition } from "@headlessui/react";
 import { motion } from "framer-motion";
 import useDarkMode from "../../hooks/useDarkMode";
 
-const socials = [
-  { logo: images.linkedinIcon, alt: "LinkedIn", link: "https://www.linkedin.com/in/dhruv-chandna/" },
-  { logo: images.githubIcon, alt: "GitHub", link: "https://github.com/dhruvjwc24" },
-  { logo: images.mediumIcon, alt: "Medium", link: "https://medium.com/@dhruvjwc" },
-  { logo: images.emailIcon, alt: "Email", link: "mailto:dhruvjwc@umich.edu" },
+export const socials = [
+  { name: "LinkedIn", link: "https://www.linkedin.com/in/dhruv-chandna/" },
+  { name: "GitHub", link: "https://github.com/dhruvjwc24" },
+  { name: "Medium", link: "https://medium.com/@dhruvjwc" },
+  { name: "Email", link: "mailto:dhruvjwc@umich.edu" },
 ];
 
 const navlinks = [
-  {
-    name: "About",
-    href: "#about",
-  },
-  {
-    name: "Education",
-    href: "#education",
-  },
-  {
-    name: "Experiences",
-    href: "#experience",
-  },
-  {
-    name: "Projects",
-    href: "#projects",
-  },
-  {
-    name: "Skills",
-    href: "#skills",
-  }
+  { name: "About", href: "#about" },
+  { name: "Experience", href: "#experience" },
+  { name: "Projects", href: "#projects" },
+  { name: "Skills", href: "#skills" },
+  { name: "Education", href: "#education" },
 ];
 
+const ThemeToggle = ({ dark, onToggle }) => (
+  <button
+    type="button"
+    onClick={onToggle}
+    aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+    className="grid h-9 w-9 place-items-center rounded-full transition-colors duration-500 hover:text-gilt"
+  >
+    <motion.svg
+      key={dark ? "sun" : "moon"}
+      initial={{ rotate: -90, opacity: 0 }}
+      animate={{ rotate: 0, opacity: 1 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      viewBox="0 0 24 24"
+      className="h-[18px] w-[18px]"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+    >
+      {dark ? (
+        <>
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+        </>
+      ) : (
+        <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" />
+      )}
+    </motion.svg>
+  </button>
+);
+
 export default function NavBar() {
-  const [darkTheme, setDarkTheme] = useDarkMode();
-  const handleMode = () => setDarkTheme(!darkTheme);
-
-  const [addBlur, setAddBlur] = useState(false);
-
-  const addBlurScroll = () => {
-    if (window.scrollY >= 100) {
-      setAddBlur(true);
-    } else {
-      setAddBlur(false);
-    }
-  };
+  const [darkTheme, toggleTheme] = useDarkMode();
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    window.addEventListener("scroll", addBlurScroll);
-    return () => {
-      window.removeEventListener("scroll", addBlurScroll);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const [modalIsOpen, modalSetItOpen] = useState(false);
-  const toggleModal = () => {
-    modalSetItOpen(!modalIsOpen);
-  };
-
-  // TODO: make the dark mode as the default theme.
-
   return (
-    <Popover
-      className={` ${
-        addBlur && "drop-shadow-lg backdrop-blur-md"
-      } fixed top-0 w-full z-[100] transition-all duration-300`}
-    >
+    <Popover className="fixed inset-x-0 top-0 z-[100]">
       <motion.div
-        viewport={{ once: true }}
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ type: "linear", duration: 0.5 }}
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
         className="container"
       >
-        <div className="flex justify-end items-center px-0 py-4 gap-4 sm:px-6 lg:py-8 lg:gap-10">
-          <div className="mr-auto">
-            <a href="#home" className="text-primary font-display text-2xl dark:text-white hover:opacity-80 transition-opacity">
-              DHRUV C.
-            </a>
-          </div>
-          <div className="hidden lg:flex items-center gap-4">
-            {socials.map((social, index) => (
-              <a
-                key={index}
-                href={social.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary hover:opacity-80 transition-opacity dark:text-white dark:hover:opacity-80"
-              >
-                <img src={social.logo} alt={social.alt} className="h-5 w-5 dark:invert" />
+        <div
+          className={`mt-4 flex items-center justify-between rounded-full py-2 pl-5 pr-2 transition-all duration-700 ease-silk ${
+            scrolled ? "hairline border backdrop-blur-xl" : "border border-transparent"
+          }`}
+          style={scrolled ? { background: "rgb(var(--paper) / 0.6)" } : undefined}
+        >
+          <a href="#home" className="font-display text-2xl tracking-tight">
+            Dhruv<span className="italic text-gilt">C.</span>
+          </a>
+
+          <nav className="hidden items-center gap-8 lg:flex">
+            {navlinks.map((navlink) => (
+              <a key={navlink.name} href={navlink.href} className="link-draw text-sm text-dim transition-colors duration-500 hover:text-current">
+                {navlink.name}
               </a>
             ))}
-          </div>
-          <div className="-mr-2 -my-2 lg:hidden">
-            <Popover.Button className="rounded-md p-2 inline-flex items-center justify-center text-primary focus:outline-none focus:ring-2 focus:ring-inset dark:text-white">
-              <span className="sr-only">Open menu</span>
-              <MenuAlt1Icon
-                className="h-6 w-6 transform rotate-180"
-                aria-hidden="true"
-              />
+          </nav>
+
+          <div className="flex items-center gap-1">
+            <a href="#contact" className="btn-pill hidden !py-2 lg:inline-flex">
+              Let’s talk
+            </a>
+            <ThemeToggle dark={darkTheme} onToggle={toggleTheme} />
+            <Popover.Button className="grid h-9 w-9 place-items-center rounded-full lg:hidden" aria-label="Open menu">
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                <path d="M4 9h16M4 15h10" />
+              </svg>
             </Popover.Button>
           </div>
-          <Popover.Group
-            as="nav"
-            className="hidden space-x-6 lg:flex lg:space-x-10"
-          >
-            {navlinks.map((navlink) => (
-              <a
-                key={navlink.name}
-                href={navlink.href}
-                className={
-                  navlink.href
-                    ? "text-base font-medium text-primary relative before:absolute before:-bottom-1 before:h-0.5 before:w-full before:scale-x-0 before:transition before:bg-primary hover:before:scale-x-100 dark:hover:text-neutral dark:text-white dark:before:bg-white"
-                    : "text-base font-medium text-primary relative dark:text-white dark:before:bg-white cursor-not-allowed"
-                }
-              >
-                {navlink.name}
-                {navlink.type === "new" && (
-                  <span className="block absolute -bottom-6 right-0 text-xs bg-green-400 text-primary py-1 px-2 rounded-md font-bold">
-                    NEW
-                  </span>
-                )}
-                {navlink.type === "wip" && (
-                  <span className="block absolute -bottom-6 right-0 text-xs bg-yellow-400 text-primary py-1 px-2 rounded-md font-bold">
-                    WIP
-                  </span>
-                )}
-              </a>
-            ))}
-          </Popover.Group>
-          <div className="hidden lg:flex">
-
-          </div>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{
-              default: {
-                duration: 0.3,
-                ease: [0, 0.71, 0.2, 1.01],
-              },
-              scale: {
-                type: "spring",
-                damping: 5,
-                stiffness: 100,
-                restDelta: 0.001,
-              },
-            }}
-            whileTap={{ y: -5 }}
-            className="text-primary hidden transition-opacity lg:block dark:text-white"
-            onClick={handleMode}
-          >
-            {darkTheme ? (
-              <SunIcon className="h-6 w-6 cursor-pointer opacity-100" />
-            ) : (
-              <MoonIcon className="h-6 w-6 cursor-pointer opacity-100" />
-            )}
-          </motion.div>
         </div>
-
-        <Transition
-          as={Fragment}
-          enter="duration-200 ease-out"
-          enterFrom="opacity-0 scale-95"
-          enterTo="opacity-100 scale-100"
-          leave="duration-100 ease-in"
-          leaveFrom="opacity-100 scale-100"
-          leaveTo="opacity-0 scale-95"
-        >
-          <Popover.Panel
-            focus
-            className="absolute top-0 inset-x-0 p-2 transition transform origin-top-right lg:hidden"
-          >
-            <div className="rounded-lg shadow-lg filter drop-shadow-lg bg-primary-700">
-              <div className="pt-5 pb-6 px-5">
-                <div className="flex items-center justify-between">
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.5 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{
-                      default: {
-                        duration: 0.3,
-                        ease: [0, 0.71, 0.2, 1.01],
-                      },
-                      scale: {
-                        type: "spring",
-                        damping: 5,
-                        stiffness: 100,
-                        restDelta: 0.001,
-                      },
-                    }}
-                    whileTap={{ y: -5 }}
-                    className="text-primary transition-opacity block dark:text-white"
-                    onClick={handleMode}
-                  >
-                    {darkTheme ? (
-                      <SunIcon className="h-6 w-6 cursor-pointer opacity-100 text-white" />
-                    ) : (
-                      <MoonIcon className="h-6 w-6 cursor-pointer opacity-100 text-white" />
-                    )}
-                  </motion.div>
-                  <div className="-mr-2">
-                    <Popover.Button className="rounded-md p-2 inline-flex items-center justify-center text-white hover:bg-primary-400 focus:outline-none focus:ring-2 focus:ring-inset ">
-                      <span className="sr-only">Close menu</span>
-                      <XIcon className="h-6 w-6" aria-hidden="true" />
-                    </Popover.Button>
-                  </div>
-                </div>
-                <div className="mt-6 flex flex-col gap-6">
-                  <div className="flex gap-4">
-                    {socials.map((social, index) => (
-                      <a
-                        key={index}
-                        href={social.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
-                      >
-                        <img src={social.logo} alt={social.alt} className="h-5 w-5 invert" />
-                      </a>
-                    ))}
-                  </div>
-                  <nav className="grid grid-cols-1 gap-7">
-                    {navlinks.map((navlink) => (
-                      <a
-                        key={navlink.name}
-                        href={navlink.href}
-                        className="text-base font-medium text-white w-max relative"
-                      >
-                        {navlink.name}
-                        {navlink.type === "new" && (
-                          <span className="block absolute right-0 text-xs bg-green-400 text-primary py-1 px-2 rounded-md font-bold">
-                            NEW
-                          </span>
-                        )}
-                        {navlink.type === "wip" && (
-                          <span className="block absolute top-0 -right-12 text-xs bg-yellow-400 text-primary py-1 px-2 rounded-md font-bold">
-                            WIP
-                          </span>
-                        )}
-                      </a>
-                    ))}
-                  </nav>
-                </div>
-              </div>
-            </div>
-          </Popover.Panel>
-        </Transition>
       </motion.div>
+
+      <Transition
+        as={Fragment}
+        enter="duration-500 ease-silk"
+        enterFrom="opacity-0"
+        enterTo="opacity-100"
+        leave="duration-300 ease-in"
+        leaveFrom="opacity-100"
+        leaveTo="opacity-0"
+      >
+        <Popover.Panel focus className="fixed inset-0 z-[110] flex flex-col bg-paper px-6 pb-10 pt-6 lg:hidden">
+          {({ close }) => (
+            <>
+              <div className="flex items-center justify-between">
+                <span className="font-display text-2xl">
+                  Dhruv<span className="italic text-gilt">C.</span>
+                </span>
+                <Popover.Button className="grid h-9 w-9 place-items-center rounded-full" aria-label="Close menu">
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                    <path d="M6 6l12 12M18 6 6 18" />
+                  </svg>
+                </Popover.Button>
+              </div>
+              <nav className="mt-16 flex flex-col">
+                {[...navlinks, { name: "Contact", href: "#contact" }].map((navlink, i) => (
+                  <motion.a
+                    key={navlink.name}
+                    href={navlink.href}
+                    onClick={() => close()}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.05 * i }}
+                    className="hairline flex items-baseline justify-between border-b py-4 font-display text-4xl"
+                  >
+                    {navlink.name}
+                    <span className="font-mono text-xs text-dim">{String(i + 1).padStart(2, "0")}</span>
+                  </motion.a>
+                ))}
+              </nav>
+              <div className="mt-auto flex flex-wrap gap-x-6 gap-y-2">
+                {socials.map((social) => (
+                  <a key={social.name} href={social.link} target="_blank" rel="noopener noreferrer" className="eyebrow">
+                    {social.name}
+                  </a>
+                ))}
+              </div>
+            </>
+          )}
+        </Popover.Panel>
+      </Transition>
     </Popover>
   );
 }

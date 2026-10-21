@@ -1,43 +1,53 @@
-import React, { useState, useEffect } from 'react';
+import React from "react";
+import { motion } from "framer-motion";
 
-const SkillIcons = () => {
-  const [perLine, setPerLine] = useState(12);
+const ease = [0.22, 1, 0.36, 1];
 
-  const updatePerLine = () => {
-    const width = window.innerWidth;
-    if (width < 640) {
-      setPerLine(4);
-    } else if (width < 768) {
-      setPerLine(5);
-    } else if (width < 1024) {
-      setPerLine(6);
-    } else {
-      setPerLine(8);
-    }
-  };
+const skillGroups = [
+  {
+    label: "Languages",
+    items: ["Python", "Go", "C++", "TypeScript", "Java", "SQL", "JavaScript", "HTML/CSS"],
+  },
+  {
+    label: "Frameworks & Libraries",
+    items: ["Claude Code", "Codex", "PyTorch", "NumPy", "pandas", "Next.js", "React", "Playwright"],
+  },
+  {
+    label: "Infrastructure & Tools",
+    items: ["Git / GitHub / GitLab", "Supabase", "PostgreSQL", "REST APIs", "Linux / Unix", "zsh / bash", "Google Cloud"],
+  },
+  {
+    label: "Concepts",
+    items: ["Fault Tolerance", "Concurrency", "Context Engineering", "Machine Learning", "Object-Oriented Design"],
+  },
+];
 
-  useEffect(() => {
-    updatePerLine();
-    window.addEventListener('resize', updatePerLine);
-    return () => window.removeEventListener('resize', updatePerLine);
-  }, []);
+const Skills = () => (
+  <div>
+    {skillGroups.map((group, i) => (
+      <motion.div
+        key={group.label}
+        viewport={{ once: true, margin: "-60px" }}
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, ease, delay: i * 0.06 }}
+        className="hairline grid gap-4 border-b py-8 md:grid-cols-12 md:gap-8 md:py-10"
+      >
+        <div className="flex items-baseline gap-4 md:col-span-4">
+          <span className="font-mono text-xs text-gilt">{String(i + 1).padStart(2, "0")}</span>
+          <h3 className="eyebrow !text-[12px]">{group.label}</h3>
+        </div>
+        <ul className="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-display text-[clamp(1.6rem,3vw,2.5rem)] leading-[1.25] md:col-span-8">
+          {group.items.map((item, j) => (
+            <li key={item} className="flex items-baseline gap-x-3">
+              <span className="transition-colors duration-500 hover:text-gilt">{item}</span>
+              {j < group.items.length - 1 && <span className="text-dim opacity-40">/</span>}
+            </li>
+          ))}
+        </ul>
+      </motion.div>
+    ))}
+  </div>
+);
 
-  return (
-    <div className="flex w-full justify-center items-center flex-col md:flex-row-reverse transition-all">
-      <div className="w-full flex flex-col items-center justify-center">
-        <img
-          className="w-3/4"
-          src={`https://skillicons.dev/icons?i=python,cpp,c,java,r,ts,django,flask,react,nextjs,nodejs,express,bootstrap,pytorch,tensorflow,sklearn&perline=${perLine}`}
-          alt="My Skills"
-        />
-        <img
-          className="w-3/4 mt-16"
-          src={`https://skillicons.dev/icons?i=git,linux,raspberrypi,idea,androidstudio,postgres,sqlite,prisma&perline=${perLine}`}
-          alt="My Skills"
-        />
-      </div>
-    </div>
-  );
-};
-
-export default SkillIcons;
+export default Skills;

@@ -1,208 +1,132 @@
 import React from "react";
 import { motion } from "framer-motion";
 
-const educationData = [
-  {
-    section: "University of Michigan \nComputer Science and Engineering",
-    location: "Ann Arbor, MI",
-    degree: "B.S.E. in Computer Science, GPA: 3.8",
-    year: "2028",
-    coursework: {
-      computerScience: [
-        "EECS 445 - Introduction to Machine Learning",
+const ease = [0.22, 1, 0.36, 1];
+
+const michigan = {
+  school: "University of Michigan",
+  degree: "B.S.E. in Computer Science",
+  college: "CSE",
+  location: "Ann Arbor, MI",
+  graduation: "May 2028",
+  gpa: "3.8",
+  coursework: [
+    {
+      label: "Computer Science",
+      courses: [
         "EECS 491 - Distributed Systems",
-        "EECS 281 - Data Structures & Algorithms",
+        "EECS 445 - Introduction to Machine Learning",
         "EECS 370 - Computer Organization",
-        "EECS 203 - Discrete Mathematics",
+        "EECS 281 - Data Structures & Algorithms",
         "EECS 280 - Programming and Data Structures",
+        "EECS 203 - Discrete Mathematics",
       ],
-      mathematics: [
+    },
+    {
+      label: "Mathematics",
+      courses: [
         "*MATH 425 - Introduction to Probability",
         "MATH 215 - Multivariable & Vector Calculus",
         "MATH 214 - Applied Linear Algebra",
         "MATH 116 - Calculus II",
         "MATH 115 - Calculus I",
-
       ],
     },
+  ],
+};
+
+const highSchool = {
+  school: "Thomas Jefferson High School for Science and Technology",
+  location: "Alexandria, VA",
+};
+
+const extras = [
+  {
+    label: "Activities & Societies",
+    items: ["V1@Michigan Product Studio", "Michigan Recreation Tennis"],
+  },
+  {
+    label: "Scholarships & Awards",
+    items: ["2025 National Merit Scholarship Winner — 2,500 selected from over 1.3 million entrants nationally."],
   },
 ];
 
-const activitiesData = {
-  section: "Activities & Societies",
-  location: "University of Michigan",
-  items: [
-    "V1@Michigan Product Studio",
-    "Michigan Recreation Tennis"
-  ]
-};
+const Reveal = ({ delay = 0, className, children }) => (
+  <motion.div
+    viewport={{ once: true, margin: "-60px" }}
+    initial={{ opacity: 0, y: 28 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    transition={{ duration: 1.1, ease, delay }}
+    className={className}
+  >
+    {children}
+  </motion.div>
+);
 
-const scholarshipsData = {
-  section: "Scholarships & Awards",
-  location: "University of Michigan",
-  items: [
-    "2025 National Merit Scholarship Winner - 2500 selected out of over 1.3 million entrants nationally.",
-  ]
-};
-
-const EducationList = () => {
+const Course = ({ course }) => {
+  const [code, name] = course.replace("*", "").split(" - ");
   return (
-    <motion.div
-      initial="offscreen"
-      whileInView="onscreen"
-      viewport={{ once: true }}
-      className="grid grid-cols-1 md:grid-cols-2 gap-10"
-    >
-      <motion.div>
-        {educationData.map((section, index) => (
-          <motion.div
-            key={index}
-            variants={{
-              offscreen: { y: 150 },
-              onscreen: {
-                y: 0,
-                transition: { type: "spring", bounce: 0.4, duration: 1 },
-              },
-            }}
-            whileHover={{ scale: 1.02 }}
-            className="cursor-pointer bg-gray-100 px-6 py-16 rounded-3xl h-full filter shadow-md relative md:px-10 dark:bg-primary-500"
-          >
-            <h6 className="text-3xl text-primary mb-4 dark:text-white font-display whitespace-pre-line">
-              {section.section}
-              <span className="mt-4 text-base flex items-center justify-start text-neutral-600 dark:text-neutral-300 font-normal">
-                {section.location}
-              </span>
-              {/* <span className="mt-2 text-base flex items-center justify-start text-neutral-600 dark:text-neutral-300">
-                GPA: {section.gpa}
-              </span> */}
-              <span className="mt-2 text-base flex items-center justify-start text-neutral-600 dark:text-neutral-300 font-normal">
-                {section.degree}
-              </span>
-              {/* {(
-                <span className="mt-2 text-base flex items-center justify-start text-neutral-600 dark:text-neutral-300">
-                  {section.minor ? `${section.minor}` : "     \u3000"}
-                </span>
-              )} */}
-            </h6>
-            <div className="relative mb-4">
-              <div className="absolute inset-0 flex items-center" aria-hidden="true">
-                <div className="w-full border-t border-gray-300" />
-              </div>
-              <div className="relative flex justify-center">
-                <span className="px-2 bg-gray-50 text-sm text-gray-500 dark:bg-primary-500 ">
-                  Relevant Coursework
-                </span>
-              </div>
-            </div>
-            {section.coursework && (
-              <>
-                {section.coursework.computerScience && (
-                  <>
-                    <h3 className="text-xl text-neutral-800 dark:text-neutral-200 mb-2 font-display">
-                      Computer Science
-                    </h3>
-                    <ul className="text-sm text-primary-400 list-outside list-disc pl-6 dark:text-neutral-200 mb-4 font-light">
-                      {section.coursework.computerScience.map((item, index) => (
-                        <li key={index}>{item}</li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-                {section.coursework.mathematics && (
-                  <>
-                    <h3 className="text-xl  text-neutral-800 dark:text-neutral-200 mb-2 font-display">
-                      Mathematics
-                    </h3>
-                    <ul className="text-sm text-primary-400 list-outside list-disc pl-6 dark:text-neutral-200 mb-4 font-light">
-                      {section.coursework.mathematics.map((item, index) => (
-                        <li key={index}>{item}</li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-                {section.coursework.economics && (
-                  <>
-                    <h3 className="text-xl  text-neutral-800 dark:text-neutral-200 mb-2 font-display">
-                      Economics
-                    </h3>
-                    <ul className="text-sm text-primary-400 list-outside list-disc pl-6 dark:text-neutral-200 mb-4 font-light">
-                      {section.coursework.economics.map((item, index) => (
-                        <li key={index}>{item}</li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-                {section.coursework.business && (
-                  <>
-                    <h3 className="text-xl  text-neutral-800 dark:text-neutral-200 mb-2 font-display">
-                      Business
-                    </h3>
-                    <ul className="text-sm text-primary-400 list-outside list-disc pl-6 dark:text-neutral-200 mb-4 font-light">
-                      {section.coursework.business.map((item, index) => (
-                        <li key={index}>{item}</li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-              </>
-            )}
-          </motion.div>
-        ))}
-      </motion.div>
-
-      <motion.div className="flex flex-col gap-10 justify-start">
-        {/* Activities Card */}
-        <motion.div
-          variants={{
-            offscreen: { y: 150 },
-            onscreen: {
-              y: 0,
-              transition: { type: "spring", bounce: 0.4, duration: 1 },
-            },
-          }}
-          whileHover={{ scale: 1.02 }}
-          className="cursor-pointer bg-gray-100 px-6 pt-16 pb-4 rounded-3xl h-full filter shadow-md relative md:px-10 dark:bg-primary-500"
-        >
-          <h6 className="text-3xl text-primary mb-4 dark:text-white font-display ">
-            {activitiesData.section}
-            <span className="mt-1 text-base flex items-center justify-start text-neutral-600 dark:text-neutral-300 font-normal">
-              {activitiesData.location}
-            </span>
-          </h6>
-          <ul className="text-sm text-primary-400 list-outside list-disc pl-6 dark:text-neutral-200 mb-4 font-light">
-            {activitiesData.items.map((item, index) => (
-              <li key={index}>{item}</li>
-            ))}
-          </ul>
-        </motion.div>
-
-        {/* Scholarships Card */}
-        <motion.div
-          variants={{
-            offscreen: { y: 150 },
-            onscreen: {
-              y: 0,
-              transition: { type: "spring", bounce: 0.4, duration: 1 },
-            },
-          }}
-          whileHover={{ scale: 1.02 }}
-          className="cursor-pointer bg-gray-100 px-6 pt-16 pb-4 rounded-3xl h-full filter shadow-md relative md:px-10 dark:bg-primary-500"
-        >
-          <h6 className="text-3xl text-primary mb-4 dark:text-white font-display ">
-            {scholarshipsData.section}
-            <span className="mt-1 text-base flex items-center justify-start text-neutral-600 dark:text-neutral-300 font-normal">
-              {scholarshipsData.location}
-            </span>
-          </h6>
-          <ul className="text-sm text-primary-400 list-outside list-disc pl-6 dark:text-neutral-200 mb-4 font-light">
-            {scholarshipsData.items.map((item, index) => (
-              <li key={index}>{item}</li>
-            ))}
-          </ul>
-        </motion.div>
-      </motion.div>
-    </motion.div>
+    <li className="hairline flex items-baseline gap-5 border-b py-3 text-[15px]">
+      <span className="w-20 flex-none font-mono text-[11px] tracking-wider text-dim">{code}</span>
+      <span className="font-light">
+        {name}
+        {course.startsWith("*") && <sup className="ml-1 text-gilt">*</sup>}
+      </span>
+    </li>
   );
 };
+
+const EducationList = () => (
+  <div className="grid gap-16 lg:grid-cols-12 lg:gap-12">
+    <Reveal className="lg:col-span-5">
+      <p className="eyebrow mb-6">{michigan.graduation}</p>
+      <h3 className="font-display text-5xl leading-[1] tracking-[-0.01em] md:text-6xl">{michigan.school}</h3>
+      <p className="mt-4 font-display text-2xl italic text-dim">{michigan.degree}</p>
+
+      <dl className="mt-10 grid grid-cols-3 gap-6">
+        {[
+          ["GPA", michigan.gpa],
+          ["Location", michigan.location],
+          ["College", michigan.college],
+        ].map(([k, v]) => (
+          <div key={k}>
+            <dt className="eyebrow mb-2">{k}</dt>
+            <dd className="text-[15px]">{v}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="hairline mt-12 border-t pt-8">
+        <p className="eyebrow mb-3">Previously</p>
+        <p className="font-display text-2xl leading-snug">{highSchool.school}</p>
+        <p className="mt-1 text-sm text-dim">{highSchool.location}</p>
+      </div>
+    </Reveal>
+
+    <div className="grid gap-12 sm:grid-cols-2 lg:col-span-7 lg:gap-10">
+      {michigan.coursework.map((group, i) => (
+        <Reveal key={group.label} delay={0.1 + i * 0.08}>
+          <p className="eyebrow mb-4">{group.label}</p>
+          <ul className="hairline border-t">
+            {group.courses.map((course) => (
+              <Course key={course} course={course} />
+            ))}
+          </ul>
+        </Reveal>
+      ))}
+
+      {extras.map((group, i) => (
+        <Reveal key={group.label} delay={0.2 + i * 0.08}>
+          <p className="eyebrow mb-4">{group.label}</p>
+          <ul className="space-y-3 text-[15px] font-light leading-relaxed">
+            {group.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+);
 
 export default EducationList;

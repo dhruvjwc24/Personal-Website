@@ -27,90 +27,276 @@
 @tailwind utilities;
 
 @layer base {
+  /* Site palette. --ink is text, --paper is the page, --gilt is the single accent. */
+  :root {
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+    --ink: 22 20 18;
+    --paper: 243 239 231;
+    --surface: 250 247 241;
+    --dim: 112 106 97;
+    --gilt: 142 106 58;
+    --line: 22 20 18;
+    --line-a: 0.1;
+    --glow-1: 214 186 140;
+    --glow-2: 176 190 205;
+    --glow-3: 225 205 190;
+
+    --background: 40 30% 93%;
+    --foreground: 30 10% 8%;
+    --card: 40 40% 96%;
+    --card-foreground: 30 10% 8%;
+    --popover: 40 40% 96%;
+    --popover-foreground: 30 10% 8%;
+    --primary: 30 10% 8%;
+    --primary-foreground: 40 30% 96%;
+    --secondary: 40 15% 88%;
+    --secondary-foreground: 30 10% 8%;
+    --muted: 40 15% 88%;
+    --muted-foreground: 35 7% 41%;
+    --accent: 40 15% 88%;
+    --accent-foreground: 30 10% 8%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 35 10% 82%;
+    --input: 35 10% 82%;
+    --ring: 34 42% 39%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --ink: 236 231 222;
+    --paper: 10 10 11;
+    --surface: 19 19 21;
+    --dim: 140 135 126;
+    --gilt: 205 175 130;
+    --line: 236 231 222;
+    --line-a: 0.09;
+    --glow-1: 120 92 52;
+    --glow-2: 46 58 82;
+    --glow-3: 86 50 44;
+
+    --background: 240 5% 4%;
+    --foreground: 38 25% 90%;
+    --card: 240 5% 8%;
+    --card-foreground: 38 25% 90%;
+    --popover: 240 5% 8%;
+    --popover-foreground: 38 25% 90%;
+    --primary: 38 25% 90%;
+    --primary-foreground: 240 5% 4%;
+    --secondary: 240 4% 12%;
+    --secondary-foreground: 38 25% 90%;
+    --muted: 240 4% 12%;
+    --muted-foreground: 38 5% 52%;
+    --accent: 240 4% 12%;
+    --accent-foreground: 38 25% 90%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 4% 14%;
+    --input: 240 4% 14%;
+    --ring: 36 45% 66%;
+  }
+
   html {
     @apply scroll-smooth;
+    background: rgb(var(--paper));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
     @apply font-default;
+    background: rgb(var(--paper));
+    color: rgb(var(--ink));
+    font-feature-settings: "ss01", "cv11";
   }
 
-  body * {
-    @apply transition-colors duration-300 ease-in-out;
+  ::selection {
+    background: rgb(var(--gilt) / 0.35);
+    color: rgb(var(--ink));
   }
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 10% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-  }
-  .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+
+  * {
+    @apply border-border;
   }
 }
 
 @layer components {
-  .hero__heading {
-    @apply text-5xl text-primary font-display relative sm:text-7xl md:text-10xl dark:text-white;
+  /* Film grain over the whole page: a fixed SVG noise layer, cheap and static. */
+  .grain {
+    @apply pointer-events-none fixed inset-0 z-[90];
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .dark .grain {
+    opacity: 0.09;
   }
 
-  .hero__heading::before {
-    @apply text-base text-primary-400 font-medium font-default absolute -top-6 -left-2 sm:text-base dark:text-opacity-80 dark:text-white;
-    content: "I'M";
+  .hairline {
+    border-color: rgb(var(--line) / var(--line-a));
   }
 
-  .hero__heading::after {
-    @apply text-base text-primary-400 font-medium font-default absolute -bottom-6 -right-10 sm:text-base dark:text-opacity-80 dark:text-white;
-    content: "SOFTWARE ENGINEER";
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.22em];
+    color: rgb(var(--dim));
   }
-}
 
-.react-tabs__tab--selected {
-  @apply bg-gray-400 dark:bg-slate-700;
+  /* Slow, drifting aurora behind the hero. Pure CSS so it stays smooth. */
+  .aurora {
+    @apply pointer-events-none absolute inset-0 overflow-hidden;
+  }
+  .aurora span {
+    @apply absolute rounded-full;
+    filter: blur(90px);
+    will-change: transform;
+  }
+  .aurora span:nth-child(1) {
+    width: 48vw;
+    height: 48vw;
+    left: -8vw;
+    top: -6vw;
+    background: rgb(var(--glow-1) / 0.55);
+    animation: drift-a 22s ease-in-out infinite alternate;
+  }
+  .aurora span:nth-child(2) {
+    width: 42vw;
+    height: 42vw;
+    right: -10vw;
+    top: 8vw;
+    background: rgb(var(--glow-2) / 0.6);
+    animation: drift-b 28s ease-in-out infinite alternate;
+  }
+  .aurora span:nth-child(3) {
+    width: 36vw;
+    height: 36vw;
+    left: 30vw;
+    bottom: -14vw;
+    background: rgb(var(--glow-3) / 0.45);
+    animation: drift-c 25s ease-in-out infinite alternate;
+  }
+
+  @keyframes drift-a {
+    to { transform: translate3d(14vw, 10vw, 0) scale(1.15); }
+  }
+  @keyframes drift-b {
+    to { transform: translate3d(-16vw, 6vw, 0) scale(0.9); }
+  }
+  @keyframes drift-c {
+    to { transform: translate3d(-8vw, -12vw, 0) scale(1.2); }
+  }
+
+  /* Pill buttons */
+  .btn-pill {
+    @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-500 ease-silk;
+    border: 1px solid rgb(var(--line) / 0.18);
+    color: rgb(var(--ink));
+  }
+  .btn-pill:hover {
+    border-color: rgb(var(--gilt) / 0.7);
+    background: rgb(var(--gilt) / 0.08);
+  }
+  .btn-pill--solid {
+    background: rgb(var(--ink));
+    color: rgb(var(--paper));
+    border-color: transparent;
+  }
+  .btn-pill--solid:hover {
+    background: rgb(var(--gilt));
+    color: rgb(var(--paper));
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full px-3 py-1 font-mono text-[11px] tracking-wide;
+    border: 1px solid rgb(var(--line) / 0.12);
+    color: rgb(var(--dim));
+  }
+
+  .chip--gilt {
+    border-color: rgb(var(--gilt) / 0.45);
+    color: rgb(var(--gilt));
+  }
+
+  /* ---------- Swipeable card rail ---------- */
+  .rail {
+    @apply flex gap-5 overflow-x-auto md:gap-6;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    cursor: grab;
+    /* Cards start aligned with the container's content edge and bleed off the right. */
+    padding-inline: calc(max(0px, (100vw - 1320px) / 2) + var(--gutter));
+    scroll-padding-inline: calc(max(0px, (100vw - 1320px) / 2) + var(--gutter));
+    padding-block: 0.5rem 1.5rem;
+  }
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+  .rail.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    user-select: none;
+  }
+  .rail.is-dragging * {
+    pointer-events: none;
+  }
+  .rail > * {
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+  }
+
+  /* Card surface with a cursor-tracking gilt sheen (driven by --mx / --my). */
+  .lux-card {
+    @apply relative flex flex-col overflow-hidden rounded-[28px] transition-[transform,border-color,box-shadow] duration-700 ease-silk;
+    background:
+      linear-gradient(180deg, rgb(var(--ink) / 0.035), rgb(var(--ink) / 0.01)),
+      rgb(var(--surface));
+    border: 1px solid rgb(var(--line) / var(--line-a));
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 30px 60px -40px rgb(0 0 0 / 0.5);
+  }
+  .lux-card::before {
+    content: "";
+    @apply pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500;
+    background: radial-gradient(
+      520px circle at var(--mx, 50%) var(--my, 0%),
+      rgb(var(--gilt) / 0.13),
+      transparent 45%
+    );
+  }
+  .lux-card:hover {
+    border-color: rgb(var(--gilt) / 0.35);
+    transform: translateY(-4px);
+  }
+  .lux-card:hover::before {
+    opacity: 1;
+  }
+
+  .rail-btn {
+    @apply grid h-11 w-11 place-items-center rounded-full transition-all duration-500 ease-silk;
+    border: 1px solid rgb(var(--line) / 0.16);
+    color: rgb(var(--ink));
+  }
+  .rail-btn:hover:not(:disabled) {
+    border-color: rgb(var(--gilt) / 0.7);
+    color: rgb(var(--gilt));
+  }
+  .rail-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  /* Underline that draws in from the left */
+  .link-draw {
+    @apply relative;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-draw:hover {
+    background-size: 100% 1px;
+  }
 }
 
 @layer components {
@@ -127,34 +313,11 @@
   }
 }
 
-@layer components {
-  .featured-alt:nth-child(odd) .featured-no {
-    @apply -left-20;
+@media (prefers-reduced-motion: reduce) {
+  .aurora span {
+    animation: none;
   }
-
-  .featured-alt:nth-child(even) .featured-no {
-    @apply -right-20;
-    z-index: 1;
-  }
-}
-
-@layer components {
-  .loading-wrapper {
-    @apply w-full h-full fixed top-0 left-0 bg-primary grid items-center transition-all delay-300;
-  }
-
-  .loading {
-    @apply animate-spin border-8 rounded-full border-solid border-neutral w-[140px] h-[140px] transition-all delay-300;
-  }
-}
-
-
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
+  html {
+    scroll-behavior: auto;
   }
 }

@@ -32,19 +32,13 @@ const useDarkMode = () => {
 
   useEffect(() => {
     const className = "dark";
-    const bodyClass = window.document.body.classList;
+    const rootClass = window.document.documentElement.classList;
 
-    isEnabled ? bodyClass.add(className) : bodyClass.remove(className);
+    isEnabled ? rootClass.add(className) : rootClass.remove(className);
   }, [isEnabled]);
 
   const toggleDarkMode = () => {
-    setEnabledState((prevMode) => {
-      const newMode = !prevMode;
-      const scrollPosition = window.scrollY;
-      window.localStorage.setItem("scrollPosition", JSON.stringify(scrollPosition));
-      window.location.reload();
-      return newMode;
-    });
+    setEnabledState((prevMode) => !prevMode);
   };
 
   return [isEnabled, toggleDarkMode];
