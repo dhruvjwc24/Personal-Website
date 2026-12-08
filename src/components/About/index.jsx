@@ -74,7 +74,7 @@ const About = () => {
         </div>
         <figcaption className="mt-4 flex justify-between">
           <span className="eyebrow">Ann Arbor, MI</span>
-          <span className="eyebrow">CS · Michigan ’28</span>
+          <span className="eyebrow">CS · Michigan</span>
         </figcaption>
       </motion.figure>
     </div>
