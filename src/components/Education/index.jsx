@@ -8,7 +8,6 @@ const michigan = {
   degree: "B.S.E. in Computer Science",
   college: "CSE",
   location: "Ann Arbor, MI",
-  graduation: "May 2028",
   gpa: "3.8",
   coursework: [
     {
@@ -85,7 +84,6 @@ const Course = ({ course }) => {
 const EducationList = () => (
   <div className="grid gap-16 lg:grid-cols-12 lg:gap-12">
     <Reveal className="lg:col-span-5">
-      <p className="eyebrow mb-6">{michigan.graduation}</p>
       <h3 className="font-display text-5xl leading-[1] tracking-[-0.01em] md:text-6xl">{michigan.school}</h3>
       <p className="mt-4 font-display text-2xl italic text-dim">{michigan.degree}</p>
 
