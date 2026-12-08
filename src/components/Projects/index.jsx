@@ -3,6 +3,29 @@ import CardRail from "../Global/CardRail";
 
 const projects = [
   {
+    name: "Sharded Fault-Tolerant Key-Value Service",
+    tagline: "Linearizable sharded store over Paxos replica groups",
+    period: "Dec 2026",
+    stack: ["Go", "RPC", "Paxos"],
+    bullets: [
+      "Built a linearizable sharded key-value store in Go over RPC: Paxos replica groups serve shards, and a Paxos-replicated shard directory assigns them via numbered configurations (Join, Leave, Move, Query).",
+      "Implemented reconfiguration so at most one replica group serves any shard at a time: serialized shard handoffs are Paxos-logged at both groups and finish before the directory replies, carrying duplicate-request state.",
+      "Confined state to single-owner goroutines over unbuffered channels with no locks, tolerating minority replica failures and partitions while freeing duplicate-detection state as soon as it is safe.",
+    ],
+  },
+  {
+    name: "Ledgerline",
+    tagline: "AI accounts-payable invoice processing",
+    period: "Nov 2026",
+    stack: ["Python", "FastAPI", "React", "TypeScript", "Ollama"],
+    stat: { value: "156", label: "backend tests, plus an end-to-end run over 13 sample invoices" },
+    bullets: [
+      "Built a local, privacy-preserving pipeline that reads invoices (PDF text or Tesseract OCR), extracts fields with a local LLM, and grounds amounts, quantities, and IDs in the source text.",
+      "Implemented purchase-order matching with 20 severity-banded discrepancy codes (duplicates, price variance, bank-detail changes) and a regex fallback, drafting balanced journal entries for human approval.",
+      "Passed 156 backend tests plus an end-to-end run over 13 sample invoices checked against expected results.",
+    ],
+  },
+  {
     name: "Fault-Tolerant View Service",
     tagline: "Primary/backup coordination for a replicated key-value store",
     period: "Oct 2026",

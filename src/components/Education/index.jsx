@@ -14,22 +14,24 @@ const michigan = {
     {
       label: "Computer Science",
       courses: [
-        "EECS 491 - Distributed Systems",
+        "EECS 498 - Applied Agentic Software Engineering",
+        "EECS 491 - Introduction to Distributed Systems",
         "EECS 445 - Introduction to Machine Learning",
-        "EECS 370 - Computer Organization",
+        "EECS 370 - Introduction to Computer Organization",
         "EECS 281 - Data Structures & Algorithms",
-        "EECS 280 - Programming and Data Structures",
+        "EECS 280 - Programming & Data Structures",
         "EECS 203 - Discrete Mathematics",
+        "EECS 201 - Computer Science Pragmatics",
       ],
     },
     {
       label: "Mathematics",
       courses: [
-        "*MATH 425 - Introduction to Probability",
         "MATH 215 - Multivariable & Vector Calculus",
         "MATH 214 - Applied Linear Algebra",
-        "MATH 116 - Calculus II",
-        "MATH 115 - Calculus I",
+        "MATH 121 - Calculus II (AP credit)",
+        "MATH 120 - Calculus I (AP credit)",
+        "STATS 180 - AP Statistics",
       ],
     },
   ],
@@ -41,6 +43,10 @@ const highSchool = {
 };
 
 const extras = [
+  {
+    label: "Programs",
+    items: ["Jane Street – Academy of Math & Programming"],
+  },
   {
     label: "Activities & Societies",
     items: ["V1@Michigan Product Studio", "Michigan Recreation Tennis"],

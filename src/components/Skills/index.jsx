@@ -14,11 +14,11 @@ const skillGroups = [
   },
   {
     label: "Infrastructure & Tools",
-    items: ["Git / GitHub / GitLab", "Supabase", "PostgreSQL", "REST APIs", "Linux / Unix", "zsh / bash", "Google Cloud"],
+    items: ["Git/GitHub", "Docker", "Linux", "Supabase", "PostgreSQL", "REST APIs", "Google Cloud"],
   },
   {
     label: "Concepts",
-    items: ["Fault Tolerance", "Concurrency", "Context Engineering", "Machine Learning", "Object-Oriented Design"],
+    items: ["Fault Tolerance", "Paxos", "Concurrency", "Context Engineering", "Machine Learning", "Object-Oriented Design"],
   },
 ];
 
